@@ -1,3 +1,17 @@
+M5Stack xDripMon v2.1.0 (2026-12-12)
+
+- Two non-M5Stack boards added, each with its own build: the Waveshare
+  ESP32-S3-LCD-1.54 / ESP32-S3-Touch-LCD-1.54 (Binaries/WS_LCD154) and the
+  Spotpear ESP32-S3-LCD-1.54 "MUMA" (Binaries/SP_LCD154). Both are ESP32-S3
+  boards with a 1.54" 240x240 screen, speaker, optional touch and optional
+  battery. The 320x240 screen layout is shown scaled to 240x180 with black
+  bands above and below; the bottom edge of the touch surface and the
+  physical keys (BOOT = left, and on the Waveshare PLUS = middle, PWR =
+  right) act as the three buttons. No RTC: the clock behaves as on
+  Basic/Fire. The LED strip menu has no effect on these boards. Built, not
+  yet validated on real hardware - feedback welcome.
+- The M5Stack build is unchanged apart from the version number.
+
 M5Stack xDripMon v2.0.10 (2026-08-01)
 
 - Fixed the displayed time being off by the timezone offset (clock, log

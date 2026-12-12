@@ -18,7 +18,7 @@
 #include "TimeService.h"
 #include "Alarms.h"
 #include "BleController.h"
-#include <M5Unified.h>
+#include "XdmDevice.h"   // M5Unified, or the 1.54" board shim
 #include "Free_Fonts.h"
 
 Ui ui;

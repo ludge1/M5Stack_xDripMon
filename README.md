@@ -41,8 +41,8 @@ Whether the clock survives a reset depends on the core and the data source:
 
 - **Core2** — has a battery-backed RTC, so the clock is kept across resets and
   power cycles in either mode.
-- **Basic / Fire** — no RTC, so the clock is lost on every reset. Recovery
-  depends on the data source:
+- **Basic / Fire** and the **1.54" Waveshare / Spotpear boards** — no RTC, so
+  the clock is lost on every reset. Recovery depends on the data source:
   - **xDrip4iOS** — the time re-syncs automatically once the phone reconnects.
   - **xDrip (Android)** — no time sync at all; re-enter the clock in the device
     menu after each reset.
@@ -52,6 +52,28 @@ Whether the clock survives a reset depends on the core and the data source:
 16 MB-flash ESP32 M5Stack cores: **Basic 2.6/2.7, Fire, Core2** — one binary
 for all (`Binaries/ESP32_16MB`, layout compatible with M5_NightscoutMon
 flashing tools). See `TESTING.md` for the esptool command and test guide.
+
+Two **non-M5Stack 1.54" ESP32-S3 boards** are supported through a small
+hardware shim (`XdmDevice.h` → `hal_lcd154.h/.cpp`), each with its own build
+because their pin maps differ:
+
+- **Waveshare ESP32-S3-LCD-1.54 / ESP32-S3-Touch-LCD-1.54** (SKU 33866–33869,
+  touch or not, battery or not) — `Binaries/WS_LCD154`.
+- **Spotpear ESP32-S3-LCD-1.54 "MUMA" N16R8** (sold on AliExpress as
+  "DeepSeek XiaoZhi AI 1.54 inch LCD", touch or not, battery or not) —
+  `Binaries/SP_LCD154`.
+
+Both have an ESP32-S3 with 16 MB flash and 8 MB PSRAM, a 240×240 IPS panel, an
+ES8311 codec with a small speaker, and native USB (no driver needed). The
+320×240 interface is shown scaled to 240×180 with black bands above and below.
+The bottom third of the touch surface gives the three buttons (left / middle /
+right) like a Core2, and the physical keys do the same: **BOOT** = A on both,
+plus **PLUS** = B and **PWR** = C on the Waveshare. Long-pressing C
+(PWR / right touch zone) powers the board off when it runs from the battery;
+PWR (Waveshare) or BOOT (Spotpear) turns it back on. Neither board has an RTC,
+so the clock behaves as on Basic/Fire, and the LED strip menu has no effect
+(every usable pin drives the display or the SD slot). These builds are
+**not yet validated on real hardware** — feedback is welcome.
 
 ## LED strip (optional)
 
@@ -87,6 +109,11 @@ Arduino IDE or arduino-cli with:
 - board package **M5Stack 2.1.1** (targets M5Core / M5Fire / M5Core2)
 - libraries **M5Unified** (with M5GFX), **NimBLE-Arduino 2.x** and
   **Adafruit NeoPixel**
+
+The 1.54" boards build with the **esp32 2.0.16** board package (generic
+`ESP32S3 Dev Module`, 16 MB flash, OPI PSRAM, USB CDC on boot,
+`app3M_fat9M_16MB` partitions) and the define `DEVICE_WS_LCD_154` or
+`DEVICE_SP_LCD_154`; `Scripts\build.ps1 -Target WS_LCD154|SP_LCD154` does it.
 
 ## History
 
@@ -124,6 +151,13 @@ This firmware reuses and derives from other free-software projects:
   [TFT_eSPI](https://github.com/Bodmer/TFT_eSPI) examples (via
   M5_NightscoutMon); the GFX FreeFonts it references derive from the GNU
   FreeFont project.
+
+- **1.54" board shim** (`hal_lcd154.cpp/h`) — ES8311 codec setup condensed
+  from Espressif's [es8311 driver](https://github.com/espressif/esp-bsp/tree/master/components/es8311)
+  (Apache-2.0); pin maps and battery curve from the Waveshare
+  [ESP32-S3-Touch-LCD-1.54 examples](https://github.com/waveshareteam/ESP32-S3-Touch-LCD-1.54)
+  (Apache-2.0) and the [xiaozhi-esp32](https://github.com/78/xiaozhi-esp32)
+  board definitions (MIT). Same shim as in M5_NightscoutMon.
 
 Libraries used (installed separately, not bundled):
 [M5Unified / M5GFX](https://github.com/m5stack/M5Unified) (MIT),

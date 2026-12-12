@@ -6,7 +6,7 @@
 #include "Alarms.h"
 #include "LedStrip.h"
 #include "Ui.h"
-#include <M5Unified.h>
+#include "XdmDevice.h"   // M5Unified, or the 1.54" board shim
 #include <Preferences.h>
 #include <NimBLEDevice.h>
 #include <nvs_flash.h>

@@ -1,7 +1,7 @@
 #include "TimeService.h"
 #include "AppConfig.h"
 #include "Log.h"
-#include <M5Unified.h>
+#include "XdmDevice.h"   // M5Unified, or the 1.54" board shim
 #include <sys/time.h>
 
 TimeService timeService;

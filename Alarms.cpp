@@ -14,7 +14,7 @@
 #include "GlucoseState.h"
 #include "LedStrip.h"
 #include "Log.h"
-#include <M5Unified.h>
+#include "XdmDevice.h"   // M5Unified, or the 1.54" board shim
 
 Alarms alarms;
 

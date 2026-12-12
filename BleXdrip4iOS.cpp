@@ -18,7 +18,7 @@
 #include "Ui.h"
 #include "Log.h"
 #include <NimBLEDevice.h>
-#include <M5Unified.h>
+#include "XdmDevice.h"   // M5Unified, or the 1.54" board shim
 
 #define BLE_DEVICE_NAME  "M5Stack"
 #define SERVICE_UUID     "AF6E5F78-706A-43FB-B1F4-C27D7D5C762F"

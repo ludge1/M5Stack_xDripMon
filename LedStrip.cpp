@@ -14,7 +14,7 @@
 #include "GlucoseState.h"
 #include "Alarms.h"
 #include "Log.h"
-#include <M5Unified.h>
+#include "XdmDevice.h"   // M5Unified, or the 1.54" board shim
 #include <Adafruit_NeoPixel.h>
 
 LedStrip leds;
@@ -35,8 +35,12 @@ uint8_t ledPortAPin() {
 // GPIO15 is the Fire's LED bar, but the LCD D/C line on Core2 - never drive
 // it there. External port pins (26/17) are safe on every core.
 bool LedStrip::hwOk() const {
+#ifdef XDM_NO_LED_STRIP
+  return false;          // 1.54" boards: every selectable pin drives the display or the SD slot
+#else
   return cfg.ledPin != LED_PIN_INTERNAL ||
          M5.getBoard() == m5::board_t::board_M5Stack;
+#endif
 }
 
 uint32_t LedStrip::scaled(uint8_t r, uint8_t g, uint8_t b) const {

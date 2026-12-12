@@ -10,7 +10,9 @@
    - xDrip4iOS / xdripswift: the M5Stack advertises the "M5Stack" protocol;
      add it in the app under Bluetooth devices (type M5Stack).
 
-  Hardware: M5Stack Basic 2.6/2.7, Fire, Core2 (16 MB flash).
+  Hardware: M5Stack Basic 2.6/2.7, Fire, Core2 (16 MB flash); also the 1.54"
+            ESP32-S3 boards Waveshare ESP32-S3-LCD-1.54 and Spotpear
+            ESP32-S3-LCD-1.54 through the hal_lcd154 shim (XdmDevice.h).
   Libraries: M5Unified/M5GFX (MIT), NimBLE-Arduino (Apache-2.0),
              Adafruit NeoPixel (LGPL-3.0), mbedTLS via ESP-IDF (Apache-2.0).
 
@@ -42,7 +44,7 @@
   never rely on it for treatment decisions.
 */
 
-#include <M5Unified.h>
+#include "XdmDevice.h"   // M5Unified, or the 1.54" board shim
 #include "AppConfig.h"
 #include "GlucoseState.h"
 #include "TimeService.h"
@@ -55,7 +57,7 @@
 #include "Log.h"
 #include "Free_Fonts.h"
 
-#define XDRIPMON_VERSION "2.0.10"
+#define XDRIPMON_VERSION "2.1.0"
 
 static void startupLogo() {
   M5.Lcd.fillScreen(TFT_BLACK);

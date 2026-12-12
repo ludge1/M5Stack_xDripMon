@@ -19,7 +19,7 @@
 #include "Ui.h"
 #include "Log.h"
 #include <NimBLEDevice.h>
-#include <M5Unified.h>
+#include "XdmDevice.h"   // M5Unified, or the 1.54" board shim
 #include <mbedtls/aes.h>
 #include <esp_random.h>
 

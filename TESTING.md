@@ -15,6 +15,23 @@ esptool --chip esp32 --port COM5 --baud 921600 --before default_reset --after ha
 `firmware.json` / `update.inf` follow the M5_NightscoutMon layout, so the same
 web flasher / updater tooling works.
 
+### 1.54" ESP32-S3 boards (Waveshare `WS_LCD154`, Spotpear `SP_LCD154`)
+
+Native USB, no driver; the bootloader sits at **0x0** on the ESP32-S3. If no
+serial port shows up, hold **BOOT** while plugging the cable in.
+
+```
+esptool --chip esp32s3 --port COM5 --baud 921600 --before default_reset --after hard_reset \
+  write_flash -z --flash_mode dio --flash_freq 80m \
+  0x0     Binaries/WS_LCD154/M5Stack_xDripMon.ino.bootloader.bin \
+  0x8000  Binaries/WS_LCD154/M5Stack_xDripMon.ino.partitions.bin \
+  0x10000 Binaries/WS_LCD154/M5Stack_xDripMon.ino.bin
+```
+
+(`SP_LCD154` for the Spotpear board - the two are not interchangeable.) On these
+boards A/B/C are the bottom third of the touch surface (left / middle / right)
+and the physical keys: BOOT = A, and on the Waveshare PLUS = B, PWR = C.
+
 ## Buttons
 
 - **A (left)** / **C (right)**: previous / next page (main → big glucose → clock → log).
